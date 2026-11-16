@@ -124,3 +124,22 @@ switch 52-66 % on current imagery, with both directions enabled 87-90 %; flaps
 | `low_hold` | fixes on the lowest layer through the 60 s hold, no return to the middle layer |
 | `sawtooth` | no gap longer than a few seconds, no fix > 25 m |
 | `between_layers` | fixes continue; either neighbouring layer is acceptable |
+
+## Corridor flight plan (cruise layer everywhere, lower layers at the ends)
+
+Two commands record and build a project for the plan "climb, cruise over ground
+mapped at the cruise altitude only, descend":
+
+```powershell
+.\.venv\Scripts\python.exe record_corridor.py            # FlightSimulator folder; --dry-run shows the plan
+.\.venv\Scripts\python.exe scripts\build_corridor_project.py   # DroneLocalization folder
+.\.venv\Scripts\python.exe scripts\build_corridor_project.py --replay
+```
+
+`record_corridor.py` records the 2000 m layer over a 26 x 4.9 km west-east
+corridor, 1000 m and 500 m layers in a takeoff and a landing zone only, and the
+test flight (hold, climb, cruise, descent, hold); it writes
+`output\<prefix>_plan.json` for the build script. Another place or size:
+`--prefix --lat --lon-west --length-km --cruise --low-layers`; old imagery for
+the flight: `--wayback 2018-01-18`. Altitudes are above the ground (median DEM
+height of each recording's area), flown in the `msl` reference.
